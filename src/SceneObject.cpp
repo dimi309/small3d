@@ -8,6 +8,7 @@
 
 #include "SceneObject.hpp"
 #include <exception>
+#include <utility>
 
 namespace small3d {
 
@@ -44,7 +45,7 @@ namespace small3d {
   SceneObject::SceneObject(const std::string& name, Model&& model, const uint32_t boundingBoxSubdivisions) {
     initLogger();
     skeletal = true;
-    this->models.push_back(std::make_shared<Model>(model));
+    this->models.push_back(std::make_shared<Model>(std::move(model)));
     init(name, boundingBoxSubdivisions);
   }
 
