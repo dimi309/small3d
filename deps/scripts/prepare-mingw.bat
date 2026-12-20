@@ -39,10 +39,10 @@ if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 cd ..\..
 rmdir /Q /S glfw-3.4
 
-7z x glew-2.2.0.tgz
-7z x glew-2.2.0.tar
+7z x glew-2.3.1.tgz
+7z x glew-2.3.1.tar
 if !errorlevel! neq 0 endlocal & exit /b !errorlevel!
-cd glew-2.2.0
+cd glew-2.3.1
 REM Always building GLEW on mingw in Release mode because when used in Debug mode the screen remains blank.
 cmake -G"MinGW Makefiles" build/cmake -DBUILD_UTILS=OFF -DCMAKE_BUILD_TYPE=Release
 cmake --build .
@@ -56,8 +56,8 @@ if !errorlevel! neq 0 endlocal & exit /b !errorlevel!
 copy LICENSE.txt ..\licenses\GLEW_LICENSE
 if !errorlevel! neq 0 endlocal & exit /b !errorlevel!
 cd ..
-del glew-2.2.0.tar
-rmdir /Q /S glew-2.2.0
+del glew-2.3.1.tar
+rmdir /Q /S glew-2.3.1
 
 7z x cereal-1.3.2.tar.gz
 7z x cereal-1.3.2.tar
@@ -91,10 +91,10 @@ rmdir /Q /S zlib-1.3.1
 del zlib-1.3.1.tar
 del pax_global_header
 
-7z x libpng-1.6.40.tar.gz
+7z x libpng-1.6.59.tar.gz
 if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
-7z x libpng-1.6.40.tar
-cd libpng-1.6.40
+7z x libpng-1.6.59.tar
+cd libpng-1.6.59
 mkdir build
 cd build
 cmake .. -G"MinGW Makefiles" -DPNG_SHARED=OFF -DPNG_STATIC=ON -DPNG_TESTS=OFF -DZLIB_LIBRARY=..\..\lib/zlib.a -DZLIB_INCLUDE_DIR=..\..\include %CMAKE_DEFINITIONS%
@@ -109,14 +109,14 @@ if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 copy ..\LICENSE ..\..\licenses\LIBPNG_LICENSE
 if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 cd ..\..\
-rmdir /Q /S libpng-1.6.40
-del libpng-1.6.40.tar
+rmdir /Q /S libpng-1.6.59
+del libpng-1.6.59.tar
 del pax_global_header
 
-7z x libogg-1.3.5.tar.gz
+7z x libogg-1.3.6.tar.gz
 if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
-7z x libogg-1.3.5.tar
-cd libogg-1.3.5
+7z x libogg-1.3.6.tar
+cd libogg-1.3.6
 mkdir build
 cd build
 cmake .. -G"MinGW Makefiles" -DBUILD_SHARED_LIBS=OFF %CMAKE_DEFINITIONS%
@@ -131,8 +131,8 @@ if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 copy ..\COPYING ..\..\licenses\OGG_LICENSE
 if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 cd ..\..\
-rmdir /Q /S libogg-1.3.5
-del libogg-1.3.5.tar
+rmdir /Q /S libogg-1.3.6
+del libogg-1.3.6.tar
 del pax_global_header
 
 set depspath=%cd%
@@ -143,7 +143,7 @@ if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 cd libvorbis-1.3.7
 mkdir build
 cd build
-cmake .. -G"MinGW Makefiles" -DBUILD_SHARED_LIBS=OFF -DOGG_ROOT=%depspath% %CMAKE_DEFINITIONS%
+cmake .. -G"MinGW Makefiles" -DBUILD_SHARED_LIBS=OFF -DOGG_ROOT=%depspath% %CMAKE_DEFINITIONS% -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build .
 if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 xcopy ..\include\vorbis ..\..\include\vorbis /i /s
@@ -163,7 +163,7 @@ if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 cd portaudio
 mkdir build1
 cd build1
-cmake .. -G"MinGW Makefiles" -DPA_USE_WDMKS=OFF %CMAKE_DEFINITIONS%
+cmake .. -G"MinGW Makefiles" -DPA_USE_WDMKS=OFF %CMAKE_DEFINITIONS% -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build .
 if %errorlevel% neq 0 endlocal & exit /b %errorlevel%
 copy ..\include\* ..\..\include
