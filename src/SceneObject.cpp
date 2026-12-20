@@ -41,7 +41,7 @@ namespace small3d {
     init(name, boundingBoxSubdivisions);
   }
 
-  SceneObject::SceneObject(const std::string& name, const Model&& model, const uint32_t boundingBoxSubdivisions) {
+  SceneObject::SceneObject(const std::string& name, Model&& model, const uint32_t boundingBoxSubdivisions) {
     initLogger();
     skeletal = true;
     this->models.push_back(std::make_shared<Model>(model));
@@ -76,11 +76,11 @@ namespace small3d {
 
   void SceneObject::setAnimation(uint32_t animationIdx) {
     if (!skeletal) {
-      throw new std::runtime_error("Cannot select animation for non-skeletal object.");
+      throw std::runtime_error("Cannot select animation for non-skeletal object.");
     }
 
     if (animationIdx >= models[0]->getNumAnimations()) {
-      throw new std::runtime_error("Cannot select animation index " + std::to_string(animationIdx) + ". Index too large.");
+      throw std::runtime_error("Cannot select animation index " + std::to_string(animationIdx) + ". Index too large.");
     }
 
     models[0]->setAnimation(animationIdx);

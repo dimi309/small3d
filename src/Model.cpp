@@ -49,7 +49,7 @@ namespace small3d {
 
   void Model::setAnimation(uint32_t animationIdx) {
     if (numPoses.size() <= animationIdx) {
-      throw new std::runtime_error("Cannot set animation to " + std::to_string(animationIdx) +
+      throw std::runtime_error("Cannot set animation to " + std::to_string(animationIdx) +
         ". There are only " + std::to_string(numPoses.size()) + " animations.");
     }
     currentAnimation = animationIdx;
@@ -280,7 +280,7 @@ namespace small3d {
     strm.opaque = Z_NULL;
 
     if (deflateInit(&strm, Z_DEFAULT_COMPRESSION) != Z_OK) {
-      throw new std::runtime_error("Failed to initialise deflate stream.");
+      throw std::runtime_error("Failed to initialise deflate stream.");
     }
 
     auto strBuffer = ss.str();

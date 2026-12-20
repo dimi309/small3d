@@ -73,7 +73,7 @@ namespace small3d
      *              bounding box, getting more accurate collision detection
      *              at the expense of performance.
      */
-    SceneObject(const std::string& name, const Model&& model, const uint32_t boundingBoxSubdivisions = 0);
+    SceneObject(const std::string& name, Model&& model, const uint32_t boundingBoxSubdivisions = 0);
 
 
     /**
