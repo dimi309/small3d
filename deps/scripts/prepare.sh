@@ -47,8 +47,8 @@ cp ../LICENSE.md ../../licenses/GLFW_LICENSE
 cd ../..
 rm -rf glfw-3.4
 
-tar xvf glew-2.2.0.tgz
-cd glew-2.2.0
+tar xvf glew-2.3.1.tgz
+cd glew-2.3.1
 # Always building GLEW on *nix in Release mode because when used in Debug mode the screen remains blank.
 cmake build/cmake -DBUILD_UTILS=OFF -DCMAKE_BUILD_TYPE=Release
 cmake --build .
@@ -60,7 +60,7 @@ cp lib/libGLEW.a ../lib/libGLEW.a
 # fi
 cp LICENSE.txt ../licenses/GLEW_LICENSE
 cd ..
-rm -rf glew-2.2.0
+rm -rf glew-2.3.1
 
 tar xvf cereal-1.3.2.tar.gz
 cp -rf cereal-1.3.2/include/cereal include/
@@ -79,8 +79,8 @@ cp ../zlib.3.pdf ../../licenses/ZLIB_README_LICENSE.pdf
 cd ../../
 rm -rf zlib-1.3.1
 
-tar xvf libpng-1.6.40.tar.gz
-cd libpng-1.6.40
+tar xvf libpng-1.6.59.tar.gz
+cd libpng-1.6.59
 mkdir build
 cd build
 cmake .. -DPNG_SHARED=OFF -DPNG_STATIC=ON -DPNG_TESTS=OFF -DZLIB_LIBRARY=$(pwd)/../../lib/libza -DZLIB_INCLUDE_DIR=$(pwd)/../../include $CMAKE_DEFINITIONS
@@ -90,10 +90,10 @@ cp pnglibconf.h ../../include/
 cp libpng.a ../../lib/
 cp ../LICENSE ../../licenses/LIBPNG_LICENSE
 cd ../../
-rm -rf libpng-1.6.40
+rm -rf libpng-1.6.59
 
-tar xvf libogg-1.3.5.tar.gz
-cd libogg-1.3.5
+tar xvf libogg-1.3.6.tar.gz
+cd libogg-1.3.6
 mkdir build
 cd build
 cmake .. -DBUILD_SHARED_LIBS=OFF $CMAKE_DEFINITIONS
@@ -103,7 +103,7 @@ cp include/ogg/config_types.h ../../include/ogg/
 cp libogg.a ../../lib/
 cp ../COPYING ../../licenses/OGG_LICENSE
 cd ../../
-rm -rf libogg-1.3.5
+rm -rf libogg-1.3.6
 
 tar xvf libvorbis-1.3.7.tar.gz
 cd libvorbis-1.3.7
