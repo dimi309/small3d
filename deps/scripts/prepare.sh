@@ -109,7 +109,7 @@ tar xvf libvorbis-1.3.7.tar.gz
 cd libvorbis-1.3.7
 mkdir build
 cd build
-cmake .. -DBUILD_SHARED_LIBS=OFF -DCMAKE_PREFIX_PATH=$(pwd)/../../ $CMAKE_DEFINITIONS
+cmake .. -DBUILD_SHARED_LIBS=OFF -DCMAKE_PREFIX_PATH=$(pwd)/../../ $CMAKE_DEFINITIONS -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build .
 cp -rf ../include/vorbis ../../include/
 cp lib/*.a ../../lib/
@@ -121,7 +121,7 @@ tar xvf pa_stable_v190700_20210406.tgz
 cd portaudio
 mkdir build1
 cd build1
-cmake .. $CMAKE_DEFINITIONS $CMAKE_PORTAUDIO_DEFINITIONS
+cmake .. $CMAKE_DEFINITIONS $CMAKE_PORTAUDIO_DEFINITIONS -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 cmake --build .
 cp ../include/* ../../include/
 cp libportaudio.a ../../lib/
